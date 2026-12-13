@@ -17,6 +17,8 @@ kernel. At p = 1 the whole model runs as a recurrence with a fixed-size state: n
 
 ## The attention beam
 
+![Attention as antenna patterns](docs/media/attention_antenna_card.png)
+
 Each query is a directional receiver on the phase circle. Drawn in polar form
 (radius = score toward a key at that angle), the score
 (1 + r_q r_k)(1 + cos dtheta) is a cardioid beam aimed at the query's own phase,

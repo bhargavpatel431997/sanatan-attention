@@ -15,6 +15,27 @@ kernel. At p = 1 the whole model runs as a recurrence with a fixed-size state: n
 
 ![SANATAN attention V2 block, end to end](assets/sanatan_architecture.png)
 
+## The attention beam
+
+Each query is a directional receiver on the phase circle. Drawn in polar form
+(radius = score toward a key at that angle), the score
+(1 + r_q r_k)(1 + cos dtheta) is a cardioid beam aimed at the query's own phase,
+and the root gate mutes the opposite-root channel entirely. These are the same
+polar curves as microphone pickup patterns and antenna lobes; at r_q r_k = -1
+the beam is the cardioid of the Mandelbrot set's main body, with the near-circle
+of its period-2 bulb appearing at r_q r_k = +1.
+
+![SANATAN attention scores drawn as polar antenna patterns](docs/media/attention_beams.png)
+
+The reachable family is every nonnegative Fourier pattern up to harmonic d_k:
+one scalar morphs forward beam to backward lobe, the phase-drift rate sets the
+lobe count, and summed dimensions synthesize spikes, twin beams, side lobes and
+combs, phased-array beamforming on the phase circle. Phase terms alone cap
+contrast near 2x the average; the deep nulls come from the multiplicative root
+gate.
+
+![The beam zoo: patterns SANATAN attention can carve](docs/media/beam_zoo.png)
+
 ## What is in this repo
 
 `SANATAN_demo.ipynb` - a self-contained, CPU-runnable notebook (ships pre-executed) that:
